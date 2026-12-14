@@ -251,3 +251,33 @@ industriesFontFix.textContent = `
 `;
 
 document.head.appendChild(industriesFontFix);
+// Add FAQ to desktop and mobile navigation
+(() => {
+  const navs = document.querySelectorAll(
+    '.desktop-nav.nav-right, .mobile-menu nav'
+  );
+
+  for (const nav of navs) {
+    const links = [...nav.querySelectorAll('a')];
+
+    if (links.some(link =>
+      link.textContent.trim().toLowerCase() === 'faq'
+    )) continue;
+
+    const contact = links.find(link =>
+      link.textContent.trim().toLowerCase() === 'contact'
+    );
+
+    if (!contact) continue;
+
+    const faq = contact.cloneNode(false);
+
+    faq.textContent = 'FAQ';
+    faq.href = 'https://www.midwest-training.com/faq';
+    faq.target = '_top';
+    faq.removeAttribute('aria-current');
+    faq.classList.remove('active');
+
+    contact.before(faq);
+  }
+})();
