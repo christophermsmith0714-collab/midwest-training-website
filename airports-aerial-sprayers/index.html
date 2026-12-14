@@ -23,6 +23,21 @@
 .mtcs-airport a:focus-visible { outline:3px solid #62a8ec; outline-offset:4px; }
 @media(max-width:900px) { .mtcs-airport .airport-grid { grid-template-columns:1fr; } }
 @media(max-width:600px) { .mtcs-airport .airport-card { padding:22px; } }
+/* Ensure outline buttons remain readable on dark backgrounds. */
+.mtcs-airport .airport-hero .button.button-outline,
+.mtcs-airport .airport-cta .button.button-outline {
+  color: #ffffff !important;
+  border-color: #a7c6e6 !important;
+  background: transparent !important;
+}
+.mtcs-airport .airport-hero .button.button-outline:hover,
+.mtcs-airport .airport-hero .button.button-outline:focus-visible,
+.mtcs-airport .airport-cta .button.button-outline:hover,
+.mtcs-airport .airport-cta .button.button-outline:focus-visible {
+  color: #112b4c !important;
+  background: #ffffff !important;
+  border-color: #ffffff !important;
+}
 </style></head>
 <body class="industry-page">
 <a class="skip-link" href="#main">Skip to content</a>
