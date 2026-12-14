@@ -208,6 +208,22 @@ if (menu) {
         dropdown.open = false;
         toggle.focus();
       }
+      // Match Industries dropdown to existing navigation typography
+document.querySelectorAll('.desktop-nav .mtcs-industries-menu summary').forEach(summary => {
+  const nav = summary.closest('.desktop-nav');
+  const reference = nav.querySelector(':scope > a');
+
+  if (!reference) return;
+
+  const style = getComputedStyle(reference);
+
+  summary.style.fontFamily = style.fontFamily;
+  summary.style.fontSize = style.fontSize;
+  summary.style.fontWeight = style.fontWeight;
+  summary.style.letterSpacing = style.letterSpacing;
+  summary.style.lineHeight = style.lineHeight;
+  summary.style.color = style.color;
+});
     });
   }
 })();
