@@ -227,3 +227,27 @@ document.querySelectorAll('.desktop-nav .mtcs-industries-menu summary').forEach(
     });
   }
 })();
+// Force Industries button to match navigation links
+const industriesFontFix = document.createElement('style');
+
+industriesFontFix.textContent = `
+  .site-header .desktop-nav .mtcs-industries-menu > summary {
+    font-family: inherit !important;
+    font-size: 13px !important;
+    font-weight: 700 !important;
+    letter-spacing: 0.3px !important;
+    line-height: 1.4 !important;
+    text-transform: uppercase !important;
+    color: #ffffff !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .site-header .desktop-nav .mtcs-industries-menu > summary::after {
+    width: 6px !important;
+    height: 6px !important;
+    border-width: 1.5px !important;
+  }
+`;
+
+document.head.appendChild(industriesFontFix);
