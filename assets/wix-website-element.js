@@ -58,3 +58,6 @@
   }
   customElements.define(tag, MidwestWebsite);
 })();
+const tag = 'mtcs-airports';
+
+const website = 'https://christophermsmith0714-collab.github.io/midwest-training-website/airports-aerial-sprayers/';
