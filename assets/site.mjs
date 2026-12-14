@@ -82,9 +82,6 @@ import { LIVE_SUBMISSIONS_ENABLED, submitInquiry } from './inquiry.mjs';
     toggle.textContent = 'Industries';
     const panel = document.createElement('div');
     panel.className = 'mtcs-industries-dropdown';
-    const overview = original.cloneNode(true);
-    overview.textContent = 'Industries Overview';
-    panel.appendChild(overview);
     for (const [label, path] of industries) {
       const link = document.createElement('a');
       link.textContent = label;
