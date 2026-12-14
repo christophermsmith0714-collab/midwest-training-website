@@ -1,283 +1,75 @@
-import './wix-embed.mjs?v=4f89a1295891';
-import { LIVE_SUBMISSIONS_ENABLED, submitInquiry } from './inquiry.mjs';
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#112b4c">
+  <title>Environmental Compliance Consulting | KS, NE &amp; MO</title>
+  <meta name="description" content="Environmental compliance consulting in Kansas, Nebraska, Missouri and nationwide. SPCC plans, stormwater permits, tank inspections and reporting.">
+  <link rel="icon" href="./assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="./assets/fonts/barlow-condensed-bold.ttf" type="font/ttf" crossorigin>
+  <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/theme.css">
+  <link rel="preload" as="image" href="./assets/environmental-hero.jpg">
+  <script type="module" src="./assets/site.mjs?v=1befd25fa9a1"></script>
+  <link rel="canonical" href="https://christophermsmith0714-collab.github.io/midwest-training-website/">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="Midwest Training &amp; Consulting Services">
+  <meta property="og:title" content="Environmental Compliance Consulting | KS, NE &amp; MO">
+  <meta property="og:description" content="Environmental compliance consulting in Kansas, Nebraska, Missouri and nationwide. SPCC plans, stormwater permits, tank inspections and reporting.">
+  <meta property="og:url" content="https://christophermsmith0714-collab.github.io/midwest-training-website/">
+  <meta property="og:image" content="https://christophermsmith0714-collab.github.io/midwest-training-website/assets/environmental-hero.jpg">
+  <meta property="og:image:alt" content="Illustrative industrial facility with aboveground tanks and stormwater controls">
+  <meta name="twitter:card" content="summary_large_image">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Organization","@id":"https://christophermsmith0714-collab.github.io/midwest-training-website/#organization","name":"Midwest Training & Consulting Services","url":"https://christophermsmith0714-collab.github.io/midwest-training-website/","telephone":"+19137128077","email":"steve@midwest-training.com","sameAs":["https://www.linkedin.com/company/midwest-training-and-consulting-services/"]}</script>
+</head>
+<body class="home-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="utility-bar"><div class="container"><span>Olathe, Kansas · Nationwide support</span><a href="tel:+19137128077"><svg class="icon" width="15" height="15" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"/></svg> Call us 913-712-8077</a></div></div>
+  <header class="site-header"><div class="container header-inner">
+    <nav class="desktop-nav nav-left" aria-label="Services navigation"><a href="./services/">Services</a><a href="./inspection-app/">Inspection App</a></nav>
+    <a class="brand" href="./" aria-label="Midwest Training & Consulting Services home"><span class="brand-logo"><img src="./assets/mtcs-logo-dark.png" alt="Midwest Training &amp; Consulting Services — Compliance Made Easy" width="2031" height="774"></span></a>
+    <nav class="desktop-nav nav-right" aria-label="Company navigation"><a href="./industries/">Industries</a><a href="./about/">About us</a><a href="./contact/">Contact</a></nav>
+    <details class="mobile-menu"><summary>Menu <svg class="icon" width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8h22M5 16h22M5 24h22"/></svg></summary><nav aria-label="Mobile navigation"><a href="./services/">Services</a><a href="./inspection-app/">Inspection App</a><a href="./industries/">Industries</a><a href="./about/">About us</a><a href="./contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
+  </div></header>
+<main id="main">
+  <!-- Homepage hero -->
+  <section class="hero" id="home"><img class="hero-photo" src="./assets/environmental-hero.jpg" alt="" width="1672" height="941" fetchpriority="high"><div class="container hero-content"><p class="eyebrow">Midwest Training &amp; Consulting Services</p><h1>Environmental Compliance Consulting<br><span>in Kansas, Nebraska &amp; Missouri</span></h1><p class="lede">Keep your facilities moving with practical environmental compliance support.</p><div class="hero-actions"><a class="button" href="#request-quote">Get a quote <svg class="icon" width="21" height="21" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></a><a class="button button-outline" href="./services/">Explore our services</a></div><p class="hero-location">Based in Olathe, Kansas. Serving Kansas, Nebraska, Missouri and facilities nationwide.</p></div></section>
 
-for (const form of document.querySelectorAll('.quote-form')) {
-  const fieldset = form.querySelector('fieldset');
-  const button = form.querySelector('button[type="submit"]');
-  const buttonLabel = button.querySelector('[data-submit-label]');
-  const status = form.querySelector('.form-status');
-  const select = form.querySelector('[name="service"]');
-  const requested = new URLSearchParams(location.search).get('service');
-  if (requested && [...select.options].some(option => option.value === requested)) select.value = requested;
-  const card = form.closest('.quote-card');
-  const heading = card.querySelector('h2');
-  const intro = card.querySelector('.form-intro');
-  const originalCopy = { heading: heading.textContent, intro: intro.textContent, button: buttonLabel.textContent };
-  function updateInquiryCopy() {
-    const appWalkthrough = select.value === 'inspection-app';
-    heading.textContent = appWalkthrough ? 'See the app in action.' : originalCopy.heading;
-    intro.textContent = appWalkthrough ? 'Tell us about your inspections so we can discuss a walkthrough.' : originalCopy.intro;
-    buttonLabel.textContent = appWalkthrough ? 'Request a walkthrough' : originalCopy.button;
-  }
-  updateInquiryCopy();
-  select.addEventListener('change', updateInquiryCopy);
-  fieldset.disabled = false;
-  let pending = false;
-  form.addEventListener('submit', async event => {
-    event.preventDefault();
-    if (pending || !form.reportValidity()) return;
-    const data = new FormData(form);
-    if (data.get('_gotcha')) return;
-    pending = true;
-    button.disabled = true;
-    const original = buttonLabel.textContent;
-    buttonLabel.textContent = LIVE_SUBMISSIONS_ENABLED ? 'Submitting…' : 'Checking preview…';
-    status.textContent = '';
-    const controller = new AbortController();
-    const timeout = setTimeout(() => controller.abort(), 15000);
-    const result = await submitInquiry(data, { live: LIVE_SUBMISSIONS_ENABLED, signal: controller.signal });
-    clearTimeout(timeout);
-    status.dataset.kind = result.kind;
-    status.textContent = result.message;
-    if (result.kind === 'success') {
-      form.reset();
-      updateInquiryCopy();
-      form.dispatchEvent(new CustomEvent('mtcs:inquiry-submitted', { bubbles: true, detail: { service: data.get('service') } }));
-    }
-    buttonLabel.textContent = original;
-    if (result.kind === 'success') updateInquiryCopy();
-    button.disabled = false;
-    pending = false;
-  });
-}
+  <!-- Regional service area and introduction -->
+  <section class="commitment" id="experience"><div class="container"><p class="eyebrow">Built on real-world experience</p><h2>Regional Expertise.<br>Nationwide Availability.</h2><p class="commitment-description">Based in Olathe, Kansas, Midwest Training and Consulting Services helps businesses, municipalities and industrial facilities across Kansas, Nebraska and Missouri. Our consultants also work with organizations throughout the United States, from single sites to multi-state operations.</p><p class="commitment-description">Kansas, Nebraska and Missouri are our primary service area. Whether your facility is in the Midwest or elsewhere in the country, we can discuss a scope that addresses the applicable federal and state requirements. Organizations with multiple locations can coordinate their compliance needs through one consulting team.</p><div class="commitment-grid"><div><strong>30+ years</strong></div><div><strong>Nationwide</strong></div><div><strong>Ongoing support</strong></div></div></div></section>
 
-const menu = document.querySelector('.mobile-menu');
-if (menu) {
-  menu.addEventListener('keydown', event => {
-    if (event.key === 'Escape') { menu.open = false; menu.querySelector('summary').focus(); }
-  });
-  document.addEventListener('click', event => { if (!menu.contains(event.target)) menu.open = false; });
-}
-// MTCS Industries Dropdown Navigation
-(() => {
-  const base = 'https://www.midwest-training.com';
+  <!-- Six environmental compliance services -->
+  <section class="section home-services" id="services"><div class="container"><div class="section-heading"><div><p class="eyebrow">Environmental services</p><h2>Environmental Compliance<br>Services for Your Facility</h2></div><p class="section-description">From the tanks on your site to the reports on your desk, get support built around your facility.</p></div><div class="services-grid"><a class="service-card" href="./spcc-plans/"><div class="card-photo"><img src="./assets/facility-hero.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">01</span></div><div class="card-content"><h3>SPCC plans</h3><p>Develop, update and review spill prevention plans for facilities storing oil and fuel.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a><a class="service-card" href="./stormwater-plans-permits/"><div class="card-photo"><img src="./assets/stormwater-service.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">02</span></div><div class="card-content"><h3>Stormwater plans &amp; permits</h3><p>Prepare site-specific SWPPPs and assist with permit applications, inspections and documentation.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a><a class="service-card" href="./tank-inspections/"><div class="card-photo"><img src="./assets/tank-service.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">03</span></div><div class="card-content"><h3>Tank inspections</h3><p>Evaluate aboveground steel tanks, including STI SP001 inspections and ultrasonic thickness testing when appropriate.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a><a class="service-card" href="./environmental-reporting/"><div class="card-photo"><img src="./assets/reporting-service.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">04</span></div><div class="card-content"><h3>Environmental reporting</h3><p>Organize chemical inventories and prepare Tier II reports, with TRI support as applicable.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a><a class="service-card" href="./phase-i-environmental-site-assessments/"><div class="card-photo"><img src="./assets/assessment-service.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">05</span></div><div class="card-content"><h3>Phase I site assessments</h3><p>Support commercial and industrial property due diligence.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a><a class="service-card" href="./ongoing-compliance/"><div class="card-photo"><img src="./assets/compliance-service.jpg" alt="" width="1200" height="675" loading="lazy"><span class="card-number">06</span></div><div class="card-content"><h3>Ongoing compliance support</h3><p>Coordinate training, inspection records and recurring environmental requirements.</p><span class="card-action">Explore service <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></div></a></div></div></section>
 
-  const industries = [
-    ['Airports & Aerial Sprayers', '/airports-aerial-sprayers'],
-    ['Municipalities & Utilities', '/municipalities-utilities'],
-    ['Ready Mix & Aggregate', '/ready-mix-aggregate'],
-    ['Fuel Operations', '/fuel-operations'],
-    ['Transportation & Fleet Facilities', '/transportation-fleet-facilities']
-  ];
+  <!-- Existing industry navigation -->
+  <section class="industry-ribbon"><div class="container"><p>Built around your industry</p><div><a href="https://www.midwest-training.com/airports-aerial-sprayers" target="_top">Airports &amp; Aerial Sprayers</a><a href="https://www.midwest-training.com/municipalities-utilities" target="_top">Municipalities &amp; Utilities</a><a href="https://www.midwest-training.com/ready-mix-aggregate" target="_top">Ready Mix &amp; Aggregate</a><a href="https://www.midwest-training.com/fuel-operations" target="_top">Fuel Operations</a><a href="https://www.midwest-training.com/transportation-fleet-facilities" target="_top">Transportation &amp; Fleet Facilities</a></div></div></section>
 
-  const style = document.createElement('style');
+  <!-- Industry experience -->
+  <section class="section home-partner" id="about"><div class="container split-section"><div class="partner-photo"><img class="image-panel" src="./assets/compliance-service.jpg" alt="Illustrative environmental consultants reviewing a facility during a site visit." width="1200" height="675" loading="lazy"><span class="photo-tag">Your facility. Your priorities.</span></div><div><p class="eyebrow">A practical partner</p><h2>Industry Experience<br>That Makes a Difference</h2><p class="lede">Our work covers airports and aerial applicators, municipalities and utilities, ready mix and aggregate facilities, fuel storage operations, and transportation and fleet facilities.</p><p class="muted">Our experience spans more than 330 organizations and 900 facilities across 40 states. We tailor plans and inspections to each location’s activities and responsibilities.</p><a class="text-link" id="team" href="./about/#team">Meet Midwest Training <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></a></div></div></section>
 
-  style.textContent = `
-    .mtcs-industries-menu {
-      position: relative;
-    }
+  <!-- Existing inspection app -->
+  <section class="section home-app" id="inspection-app"><div class="container split-section"><div><p class="eyebrow">The MTCS Inspection App</p><h2>All your inspections.<br>All in one place.</h2><p class="lede">Manage <strong>monthly SPCC inspections</strong> and <strong>quarterly stormwater inspections</strong> from one simple app.</p><p class="lede">Keep facility details, inspection records, corrective actions, and reports organized so nothing gets missed.</p><a class="button" href="./inspection-app/">See the inspection app <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></a></div><a class="app-teaser" href="./inspection-app/" aria-label="Explore the MTCS inspection app"><img src="./assets/inspection-app.png" alt="Example facility inspection showing checklist answers and items needing attention." width="1339" height="1174" loading="lazy"><span>Organized inspections. Useful reports. <svg class="icon" width="22" height="22" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></span></a></div></section>
 
-    .mtcs-industries-menu summary {
-      display: flex;
-      align-items: center;
-      gap: 7px;
-      cursor: pointer;
-      list-style: none;
-      font: inherit;
-      color: inherit;
-      text-transform: uppercase;
-    }
+  <!-- Existing inquiry and quote form -->
+  <section class="section home-inquiry" id="contact-us"><div class="container split-section"><div><h2>Build a Practical Environmental Compliance Plan</h2><p class="lede">Need a new plan, an inspection or help keeping up with reporting? Contact MTCS to discuss your facilities and request a quote.</p><p class="inquiry-services"><strong><span>SPCC Plans</span> • <span>Stormwater Compliance</span> • <span>Tank Inspections</span> • <span>Environmental Reporting</span></strong></p><div class="inquiry-actions"><a class="button" href="#request-quote">Request a quote <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></a><a class="text-link" href="tel:+19137128077"><svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"/></svg> Call 913-712-8077</a></div><p class="inquiry-note">Not sure what you need? That’s okay. Tell us about your facility and we’ll point you in the right direction.</p></div><div class="quote-card" id="request-quote"><h2>Let’s talk about your facility.</h2><p class="form-intro">Have a compliance question, upcoming inspection, or plan that needs attention? Get in touch and we’ll help you determine the next step.</p>
+  <form class="quote-form" method="post" aria-label="Quick inquiry"><fieldset disabled><div class="form-fields">
+    <label class="field" for="home-service">How can we help?<select id="home-service" name="service" required><option value="">Select a service</option><option value="spcc-plans">SPCC plans</option><option value="stormwater-plans-permits">Stormwater plans &amp; permits</option><option value="tank-inspections">Tank inspections</option><option value="environmental-reporting">Environmental reporting</option><option value="phase-i-environmental-site-assessments">Phase I site assessments</option><option value="ongoing-compliance">Ongoing compliance support</option><option value="inspection-app">Inspection app walkthrough</option><option value="multiple">Multiple services / not sure</option></select></label>
+    
+    <label class="field" for="home-email">Work email<input id="home-email" name="email" type="email" placeholder="you@company.com" required autocomplete="email"></label>
+    <label class="field" for="home-location">Facility city and state<input id="home-location" name="location" type="text" placeholder="e.g., Topeka, KS" required ></label>
+    
+    
+  </div><details class="optional-fields"><summary>Add a project note (optional)</summary><label class="field" for="home-message">Project details<textarea id="home-message" name="message" rows="3" placeholder="Your facility, questions, or deadline"></textarea></label></details>
+  <div class="honeypot" hidden><label>Leave this blank<input name="_gotcha" autocomplete="off"></label></div><input type="hidden" name="_subject" value="MTCS website inquiry">
+  <button class="button" type="submit"><span data-submit-label>Request a quote</span> <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></button></fieldset><p class="form-data-note">Your details are sent to Midwest Training &amp; Consulting Services through Formspree so we can respond to your inquiry.</p><p class="form-status" role="status" aria-live="polite" aria-atomic="true"></p><noscript><p>Please enable JavaScript to use this form, or call <a href="tel:+19137128077">913-712-8077</a>.</p></noscript></form></div></div></section>
 
-    .mtcs-industries-menu summary::-webkit-details-marker {
-      display: none;
-    }
-
-    .mtcs-industries-menu summary::after {
-      content: '';
-      width: 7px;
-      height: 7px;
-      border-right: 2px solid currentColor;
-      border-bottom: 2px solid currentColor;
-      transform: rotate(45deg);
-      margin-top: -4px;
-    }
-
-    .mtcs-industries-menu[open] summary::after {
-      transform: rotate(225deg);
-      margin-top: 4px;
-    }
-
-    .desktop-nav .mtcs-industries-menu {
-      z-index: 1000;
-    }
-
-    .desktop-nav .mtcs-industries-dropdown {
-      position: absolute;
-      top: 100%;
-      left: 0;
-      min-width: 290px;
-      background: #112b4c;
-      border: 1px solid #365574;
-      border-radius: 6px;
-      padding: 8px 0;
-      box-shadow: 0 12px 30px rgba(0,0,0,.2);
-      z-index: 1001;
-    }
-
-    .desktop-nav .mtcs-industries-dropdown a {
-      display: block;
-      padding: 13px 18px;
-      color: #ffffff;
-      font-size: 14px;
-      line-height: 1.5;
-      text-transform: none;
-      white-space: normal;
-      text-decoration: none;
-    }
-
-    .desktop-nav .mtcs-industries-dropdown a:hover,
-    .desktop-nav .mtcs-industries-dropdown a:focus-visible {
-      background: #23496e;
-      color: #8cc7f7;
-    }
-
-    .mobile-menu .mtcs-industries-dropdown {
-      padding: 8px 0 8px 15px;
-    }
-
-    .mobile-menu .mtcs-industries-dropdown a {
-      display: block;
-      padding: 10px 0;
-      font-size: 14px;
-      text-transform: none;
-      white-space: normal;
-    }
-  `;
-
-  document.head.appendChild(style);
-
-  const navs = document.querySelectorAll(
-    '.desktop-nav, .mobile-menu nav'
-  );
-
-  for (const nav of navs) {
-
-    const original = [...nav.querySelectorAll('a')].find(
-      link => link.textContent.trim().toLowerCase() === 'industries'
-    );
-
-    if (!original) continue;
-
-    const dropdown = document.createElement('details');
-    dropdown.className = 'mtcs-industries-menu';
-
-    const toggle = document.createElement('summary');
-    toggle.textContent = 'Industries';
-
-    const panel = document.createElement('div');
-    panel.className = 'mtcs-industries-dropdown';
-
-    const overview = original.cloneNode(true);
-    overview.textContent = 'Industries Overview';
-    panel.appendChild(overview);
-
-    for (const [label, path] of industries) {
-      const link = document.createElement('a');
-
-      link.textContent = label;
-      link.href = base + path;
-      link.target = '_top';
-
-      panel.appendChild(link);
-    }
-
-    dropdown.appendChild(toggle);
-    dropdown.appendChild(panel);
-
-    original.replaceWith(dropdown);
-
-    document.addEventListener('click', event => {
-      if (!dropdown.contains(event.target)) {
-        dropdown.open = false;
-      }
-    });
-
-    dropdown.addEventListener('keydown', event => {
-      if (event.key === 'Escape' && dropdown.open) {
-        event.stopPropagation();
-        dropdown.open = false;
-        toggle.focus();
-      }
-      // Match Industries dropdown to existing navigation typography
-document.querySelectorAll('.desktop-nav .mtcs-industries-menu summary').forEach(summary => {
-  const nav = summary.closest('.desktop-nav');
-  const reference = nav.querySelector(':scope > a');
-
-  if (!reference) return;
-
-  const style = getComputedStyle(reference);
-
-  summary.style.fontFamily = style.fontFamily;
-  summary.style.fontSize = style.fontSize;
-  summary.style.fontWeight = style.fontWeight;
-  summary.style.letterSpacing = style.letterSpacing;
-  summary.style.lineHeight = style.lineHeight;
-  summary.style.color = style.color;
-});
-    });
-  }
-})();
-// Force Industries button to match navigation links
-const industriesFontFix = document.createElement('style');
-
-industriesFontFix.textContent = `
-  .site-header .desktop-nav .mtcs-industries-menu > summary {
-    font-family: inherit !important;
-    font-size: 13px !important;
-    font-weight: 700 !important;
-    letter-spacing: 0.3px !important;
-    line-height: 1.4 !important;
-    text-transform: uppercase !important;
-    color: #ffffff !important;
-    padding: 0 !important;
-    margin: 0 !important;
-  }
-
-  .site-header .desktop-nav .mtcs-industries-menu > summary::after {
-    width: 6px !important;
-    height: 6px !important;
-    border-width: 1.5px !important;
-  }
-`;
-
-document.head.appendChild(industriesFontFix);
-// Add FAQ to desktop and mobile navigation
-(() => {
-  const navs = document.querySelectorAll(
-    '.desktop-nav.nav-right, .mobile-menu nav'
-  );
-
-  for (const nav of navs) {
-    const links = [...nav.querySelectorAll('a')];
-
-    if (links.some(link =>
-      link.textContent.trim().toLowerCase() === 'faq'
-    )) continue;
-
-    const contact = links.find(link =>
-      link.textContent.trim().toLowerCase() === 'contact'
-    );
-
-    if (!contact) continue;
-
-    const faq = contact.cloneNode(false);
-
-    faq.textContent = 'FAQ';
-    faq.href = 'https://www.midwest-training.com/faq';
-    faq.target = '_top';
-    faq.removeAttribute('aria-current');
-    faq.classList.remove('active');
-
-    contact.before(faq);
-  }
-})();
+  <section class="cta-band"><div class="container cta-inner"><div><h2>One facility or several. Let’s talk about what you need.</h2><p>Start with your service, location, and timeline.</p></div><div class="cta-actions"><a class="button" href="./contact/">Request a quote <svg class="icon" width="20" height="20" viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 16h22m-8-8 8 8-8 8"/></svg></a><a class="button button-outline" href="tel:+19137128077">913-712-8077</a></div></div></section>
+</main>
+<footer class="site-footer"><div class="container"><div class="footer-grid">
+    <div><a class="brand" href="./" aria-label="Midwest Training & Consulting Services home"><span class="brand-logo"><img src="./assets/mtcs-logo-dark.png" alt="Midwest Training &amp; Consulting Services — Compliance Made Easy" width="2031" height="774"></span></a><p>Practical environmental compliance support for your facility and your team.</p><p>Olathe, Kansas · Nationwide support</p></div>
+    <div><h3>Environmental services</h3><ul><li><a href="./spcc-plans/">SPCC plans</a></li><li><a href="./stormwater-plans-permits/">Stormwater plans &amp; permits</a></li><li><a href="./tank-inspections/">Tank inspections</a></li><li><a href="./environmental-reporting/">Environmental reporting</a></li><li><a href="./phase-i-environmental-site-assessments/">Phase I site assessments</a></li><li><a href="./ongoing-compliance/">Ongoing compliance support</a></li></ul></div>
+    <div><h3>Start a conversation</h3><ul><li><a href="tel:+19137128077">913-712-8077</a></li><li><a href="mailto:steve@midwest-training.com">steve@midwest-training.com</a></li><li><a href="./contact/">Request a quote</a></li><li><a href="./inspection-app/">Explore the inspection app</a></li><li><a href="https://www.linkedin.com/company/midwest-training-and-consulting-services/" rel="noopener" target="_blank">Find us on LinkedIn</a></li></ul></div>
+  </div><div class="footer-bottom"><span>© 2026 Midwest Training &amp; Consulting Services</span><span>Plans · Inspections · Reporting · Ongoing support</span></div></div></footer>
+</body>
+</html>
