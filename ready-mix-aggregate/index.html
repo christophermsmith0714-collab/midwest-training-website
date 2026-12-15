@@ -38,52 +38,234 @@
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+/* Expanded aggregate industry page */
+.mtcs-aggregate .aggregate-hero {
+  background: linear-gradient(120deg,#112b4c,#203f62);
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.mtcs-aggregate .aggregate-block { padding: clamp(45px,6vw,80px) 0; }
+.mtcs-aggregate .aggregate-white { background: #fff; }
+.mtcs-aggregate .aggregate-light { background: #f2f5f8; }
+.mtcs-aggregate .aggregate-dark { background: linear-gradient(120deg,#112b4c,#203f62); color:#fff; }
+.mtcs-aggregate .aggregate-heading { color:#112b4c; font-size:clamp(30px,4vw,48px); line-height:1.15; margin:12px 0 20px; }
+.mtcs-aggregate .aggregate-intro { max-width:950px; margin-bottom:32px; }
+.mtcs-aggregate .aggregate-block p { font-size:16px; line-height:1.8; color:#435469; }
+.mtcs-aggregate .aggregate-dark h2 { color:#fff; }
+.mtcs-aggregate .aggregate-dark p { color:#dce9f5; }
+.mtcs-aggregate .aggregate-dark .eyebrow { color:#8cc7f7; }
+.mtcs-aggregate .aggregate-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.mtcs-aggregate .aggregate-card { background:#fff; padding:28px; border:1px solid #dbe3eb; border-top:4px solid #2163a1; border-radius:5px; box-shadow:0 5px 20px rgba(17,43,76,.06); display:flex; flex-direction:column; transition:transform .2s ease,box-shadow .2s ease; }
+.mtcs-aggregate .aggregate-card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(17,43,76,.12); }
+.mtcs-aggregate .aggregate-card h3 { color:#112b4c; font-size:clamp(24px,2.4vw,30px); line-height:1.15; margin:12px 0 16px; }
+.mtcs-aggregate .aggregate-card a { margin-top:auto; }
+.mtcs-aggregate .aggregate-number { color:#2163a1; font-size:14px; font-weight:700; letter-spacing:2px; }
+.mtcs-aggregate .aggregate-audience { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.mtcs-aggregate .aggregate-audience div { padding:22px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); border-radius:5px; color:#fff; font-weight:600; overflow-wrap:anywhere; }
+.mtcs-aggregate .aggregate-checklist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; list-style:none; padding:0; margin:28px 0; }
+.mtcs-aggregate .aggregate-checklist li { position:relative; background:#f2f5f8; border-left:3px solid #2163a1; padding:18px 18px 18px 48px; color:#112b4c; line-height:1.5; }
+.mtcs-aggregate .aggregate-checklist li::before { content:"\2713"; position:absolute; left:18px; color:#2163a1; font-weight:bold; }
+.mtcs-aggregate .aggregate-faq { max-width:1000px; margin-top:28px; }
+.mtcs-aggregate .aggregate-faq details { background:#fff; border:1px solid #dbe3eb; margin-bottom:12px; border-radius:5px; }
+.mtcs-aggregate .aggregate-faq summary { position:relative; padding:22px 55px 22px 22px; cursor:pointer; font-weight:700; font-size:18px; color:#112b4c; list-style:none; }
+.mtcs-aggregate .aggregate-faq summary::-webkit-details-marker { display:none; }
+.mtcs-aggregate .aggregate-faq summary::after { content:"+"; position:absolute; right:22px; top:16px; font-size:28px; color:#2163a1; }
+.mtcs-aggregate .aggregate-faq details[open] summary::after { content:"\2212"; }
+.mtcs-aggregate .aggregate-faq details p { padding:0 22px 22px; margin:0; }
+.mtcs-aggregate .aggregate-faq summary:focus-visible { outline:3px solid #62a8ec; outline-offset:3px; }
+@media(max-width:900px) {
+  .mtcs-aggregate .aggregate-grid, .mtcs-aggregate .aggregate-audience { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .mtcs-aggregate .aggregate-grid, .mtcs-aggregate .aggregate-audience, .mtcs-aggregate .aggregate-checklist { grid-template-columns:1fr; }
+  .mtcs-aggregate .aggregate-hero { min-height:400px; }
+  .mtcs-aggregate .aggregate-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) { .mtcs-aggregate .aggregate-card { transition:none; } .mtcs-aggregate .aggregate-card:hover { transform:none; } }
 </style></head>
 <body class="industry-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="utility-bar"><div class="container"><span>Olathe, Kansas · Nationwide support</span><a href="tel:+19137128077"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 32 32" width="15"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"></path></svg> Call us 913-712-8077</a></div></div>
+<div class="utility-bar"><div class="container"><span>Olathe, Kansas · Nationwide support</span><a href="tel:+19137128077"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32" width="15"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"></path></svg> Call us 913-712-8077</a></div></div>
 <header class="site-header"><div class="container header-inner">
 <nav aria-label="Services navigation" class="desktop-nav nav-left"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a></nav>
 <a aria-label="Midwest Training &amp; Consulting Services home" class="brand" href="../"><span class="brand-logo"><img alt="Midwest Training &amp; Consulting Services — Compliance Made Easy" height="774" src="../assets/mtcs-logo-dark.png" width="2031"/></span></a>
 <nav aria-label="Company navigation" class="desktop-nav nav-right"><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a></nav>
-<details class="mobile-menu"><summary>Menu <svg aria-hidden="true" class="icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 32 32" width="22"><path d="M5 8h22M5 16h22M5 24h22"></path></svg></summary><nav aria-label="Mobile navigation"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
+<details class="mobile-menu"><summary>Menu <svg aria-hidden="true" class="icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32" width="22"><path d="M5 8h22M5 16h22M5 24h22"></path></svg></summary><nav aria-label="Mobile navigation"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
 </div></header>
 <main id="main" class="mtcs-aggregate">
+  <!-- HERO SECTION -->
   <section class="aggregate-hero">
     <div class="container">
       <p class="eyebrow">Ready Mix &amp; Aggregate</p>
       <h1>Environmental Compliance for <span>Ready Mix &amp; Aggregate Facilities</span></h1>
-      <p class="lede">Concrete batch plants, quarries and aggregate processing sites face environmental challenges related to material handling, outdoor stockpiles, equipment maintenance and fuel storage. MTCS helps operators develop practical compliance programs that reflect their production activities and site conditions.</p>
-      <div class="hero-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="../services/">Explore our services</a></div>
+      <p class="lede">Practical environmental compliance consulting for concrete batch plants, quarries, sand and gravel operations, and aggregate processing facilities across Kansas, Nebraska and Missouri. Consulting services are available nationwide.</p>
+      <div class="hero-actions">
+        <a class="button" href="../contact/#request-quote">Request a Quote</a>
+        <a class="button button-outline" href="#aggregate-services">Explore Our Services</a>
+      </div>
     </div>
   </section>
-  <section class="section aggregate-services" aria-label="Ready mix and aggregate environmental compliance services">
-    <div class="container aggregate-grid">
-      <article class="aggregate-card">
-        <h2>SWPPPs &amp; Stormwater Permits for Concrete Plants</h2>
-        <p>A facility-specific Stormwater Pollution Prevention Plan (SWPPP) addresses potential pollutant sources, drainage pathways and appropriate best management practices. We assist with <a href="../stormwater-plans-permits/">industrial stormwater permit applications</a>, plan updates, inspection procedures and sampling documentation where required. Our approach considers loading areas, raw material storage and vehicle movement.</p>
-      </article>
-      <article class="aggregate-card">
-        <h2>Stormwater Management for Aggregate Operations</h2>
-        <p>At aggregate yards and processing facilities, stockpile locations, haul roads and equipment areas influence runoff. We review site conditions and help operators document appropriate controls and inspection practices. When operations expand or site layouts change, we can help determine whether the existing stormwater plan needs updating.</p>
-      </article>
-      <article class="aggregate-card">
-        <h2>SPCC Plans, Fuel Tank Inspections &amp; Reporting</h2>
-        <p>Facilities that store diesel, lubricants or other oils may need spill prevention plans and tank inspections. MTCS can prepare or review applicable <a href="../spcc-plans/">SPCC plans</a>, assess <a href="../tank-inspections/">aboveground steel tanks</a> and help with <a href="../environmental-reporting/">Tier II reporting</a> when relevant to the facility’s inventory.</p>
-      </article>
-    </div>
-  </section>
-  <section class="aggregate-region">
+
+  <!-- INTRODUCTION -->
+  <section class="aggregate-block aggregate-white">
     <div class="container">
-      <p class="eyebrow">Regional Expertise. Nationwide Availability.</p>
-      <h2>Compliance Support for Plants Across the Region &amp; Nationwide</h2>
-      <p>We work with ready mix producers and aggregate operations in Kansas, Nebraska and Missouri and are available throughout the United States. Multi-location operators can coordinate plan reviews and inspection needs across their facilities while accounting for individual site and permit conditions.</p>
+      <p class="eyebrow">Environmental Compliance Made Easy</p>
+      <h2 class="aggregate-heading">Helping Concrete Plants &amp; Aggregate Producers Manage Environmental Compliance</h2>
+      <div class="aggregate-intro">
+      <p>Concrete production and aggregate processing involve outdoor storage, material handling, fueling, equipment maintenance and vehicle movement. These activities can create environmental responsibilities involving stormwater runoff, oil storage, chemical inventories and facility documentation. Each plant or quarry has its own operating conditions and permit requirements.</p>
+      <p>Midwest Training and Consulting Services helps operators identify applicable environmental requirements and develop practical, site-specific compliance programs. We consider how materials are delivered, stored and processed, how water moves across the site and how fuel and other oils are managed.</p>
+      <p>Whether you manage a single batch plant or oversee several production facilities, our team can help coordinate plans, inspections and reporting so your staff can focus on daily operations.</p>
+      </div>
     </div>
   </section>
+
+  <!-- SIX ENVIRONMENTAL SERVICE CARDS -->
+  <section class="aggregate-block aggregate-light" id="aggregate-services">
+    <div class="container">
+      <p class="eyebrow">Our Environmental Services</p>
+      <h2 class="aggregate-heading">Environmental Compliance Services for Ready Mix &amp; Aggregate Facilities</h2>
+      <p class="aggregate-intro">From stormwater planning to fuel tank inspections, we offer environmental consulting services tailored to concrete and aggregate production operations.</p>
+      <div class="aggregate-grid">
+        <article class="aggregate-card">
+          <span class="aggregate-number">01 / STORMWATER</span>
+          <h3>SWPPPs &amp; Stormwater Permits for Concrete Plants</h3>
+          <p>Concrete batching, loading areas, material handling and equipment traffic can affect stormwater quality. We help prepare and update facility-specific Stormwater Pollution Prevention Plans (SWPPPs), assist with applicable permit applications and organize inspection and sampling documentation where required. Plans account for drainage pathways, exposed materials and practical pollution prevention measures.</p>
+          <a href="../stormwater-plans-permits/">Explore Stormwater Services &rarr;</a>
+        </article>
+        <article class="aggregate-card">
+          <span class="aggregate-number">02 / RUNOFF MANAGEMENT</span>
+          <h3>Stormwater Management for Aggregate Operations</h3>
+          <p>Quarries, sand and gravel operations and aggregate processing yards have distinct runoff concerns. We review stockpile locations, haul roads, crushing areas and equipment storage to help document appropriate sediment and runoff controls. Site changes and permit conditions are considered when updating plans.</p>
+          <a href="../stormwater-plans-permits/">Explore Stormwater Planning &rarr;</a>
+        </article>
+        <article class="aggregate-card">
+          <span class="aggregate-number">03 / SPILL PREVENTION</span>
+          <h3>SPCC Plans for Concrete &amp; Aggregate Facilities</h3>
+          <p>Diesel, hydraulic oil, lubricants and other petroleum products stored at production sites may trigger spill prevention requirements. We develop and review applicable Spill Prevention, Control and Countermeasure (SPCC) plans, including oil storage inventories, secondary containment, transfer procedures and spill response documentation.</p>
+          <a href="../spcc-plans/">Explore SPCC Plan Services &rarr;</a>
+        </article>
+        <article class="aggregate-card">
+          <span class="aggregate-number">04 / TANK INSPECTIONS</span>
+          <h3>Aboveground Fuel Tank Inspections</h3>
+          <p>Production facilities often rely on bulk fuel storage to keep trucks, loaders and other equipment operating. Our tank inspection services include STI SP001 assessments and ultrasonic thickness measurements where appropriate. We help operators evaluate inspection needs based on tank construction, condition and applicable requirements.</p>
+          <a href="../tank-inspections/">Explore Tank Inspection Services &rarr;</a>
+        </article>
+        <article class="aggregate-card">
+          <span class="aggregate-number">05 / REPORTING</span>
+          <h3>Environmental Reporting &amp; Chemical Inventories</h3>
+          <p>Fuel, oils, admixtures and other materials stored at a facility may be subject to environmental reporting requirements. MTCS helps review chemical inventories, evaluate applicable Tier II reporting obligations and organize information needed for reporting. Requirements depend on the materials, quantities and facility conditions.</p>
+          <a href="../environmental-reporting/">Explore Environmental Reporting &rarr;</a>
+        </article>
+        <article class="aggregate-card">
+          <span class="aggregate-number">06 / ONGOING SUPPORT</span>
+          <h3>Ongoing Environmental Compliance Support</h3>
+          <p>Changes in production, equipment, tank inventories and site layouts can affect environmental plans and inspection programs. We help operators review existing documentation, maintain schedules and coordinate compliance activities across individual plants and multiple locations.</p>
+          <a href="../ongoing-compliance/">Explore Ongoing Compliance Support &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WORK WITH -->
+  <section class="aggregate-block aggregate-dark">
+    <div class="container">
+      <p class="eyebrow">Who We Work With</p>
+      <h2 class="aggregate-heading">Environmental Consulting for Concrete &amp; Aggregate Operations</h2>
+      <p class="aggregate-intro">We tailor our services to facilities involved in concrete production, mineral processing and construction material storage. Our approach reflects the activities and environmental responsibilities at each site.</p>
+      <div class="aggregate-audience">
+        <div>&#10003; Ready Mix Concrete Plants</div>
+        <div>&#10003; Concrete Batch Plants</div>
+        <div>&#10003; Aggregate Processing Facilities</div>
+        <div>&#10003; Sand &amp; Gravel Operations</div>
+        <div>&#10003; Quarries &amp; Crushed Stone Facilities</div>
+        <div>&#10003; Concrete Product Manufacturers</div>
+        <div>&#10003; Material Storage &amp; Distribution Yards</div>
+        <div>&#10003; Multi-Location Concrete Producers</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENVIRONMENTAL COMPLIANCE CHECKLIST -->
+  <section class="aggregate-block aggregate-white">
+    <div class="container">
+      <p class="eyebrow">Be Prepared</p>
+      <h2 class="aggregate-heading">Is Your Concrete or Aggregate Facility Prepared for an Environmental Inspection?</h2>
+      <p class="aggregate-intro">Keeping plans and inspection records current can help identify compliance gaps. Depending on your operations and applicable permits, review these common areas:</p>
+      <ul class="aggregate-checklist">
+        <li>Current stormwater permits and SWPPPs, where required</li>
+        <li>Stockpile, haul road and sediment control practices</li>
+        <li>Concrete washout and process water management procedures</li>
+        <li>Current SPCC plan and oil storage inventory, where required</li>
+        <li>Aboveground tank inspection records</li>
+        <li>Secondary containment and spill response procedures</li>
+        <li>Applicable chemical inventories and environmental reports</li>
+        <li>Inspection schedules, sampling records and corrective actions</li>
+      </ul>
+      <p>Concrete washout and process water deserve particular attention. These materials can contain elevated pH and suspended solids and should be managed according to applicable requirements, rather than assumed to be covered under a stormwater permit. We can help review how your existing stormwater plan addresses site activities and identify areas that need further evaluation.</p>
+      <a class="button" href="../contact/#request-quote">Discuss Your Compliance Needs</a>
+
+    </div>
+  </section>
+
+  <!-- REGIONAL AND NATIONWIDE SERVICE AREA -->
+  <section class="aggregate-block aggregate-region aggregate-light">
+    <div class="container">
+      <p class="eyebrow">Regional Expertise. Nationwide Reach.</p>
+      <h2 class="aggregate-heading">Ready Mix &amp; Aggregate Environmental Consulting in Kansas, Nebraska &amp; Missouri</h2>
+      <p>Based in Olathe, Kansas, Midwest Training and Consulting Services supports concrete plants, aggregate producers and quarry operators across Kansas, Nebraska and Missouri. We help facilities address applicable environmental responsibilities while taking into account site conditions and state-specific permit requirements.</p>
+      <p>From a small concrete batch plant to a multi-location aggregate operation, our team can help coordinate SPCC plans, stormwater documentation, tank inspections and reporting needs across your facilities.</p>
+      <p>Our consulting services are also available throughout the United States. Contact us to discuss your production sites, upcoming changes and environmental compliance priorities.</p>
+      <p>Related industry: <a href="../transportation-fleet-facilities/">Environmental Compliance for Transportation &amp; Fleet Facilities</a>.</p>
+    </div>
+  </section>
+
+  <!-- FAQ SECTION -->
+  <section class="aggregate-block aggregate-white">
+    <div class="container">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2 class="aggregate-heading">Ready Mix &amp; Aggregate Environmental Compliance FAQs</h2>
+      <div class="aggregate-faq">
+        <details>
+          <summary>Do ready mix concrete plants need a stormwater permit?</summary>
+          <p>Industrial stormwater permit coverage may be required when regulated production activities are exposed to precipitation and associated stormwater is discharged. Requirements depend on the facility, discharge conditions and permitting authority. MTCS can help review your operation and develop the applicable stormwater plan.</p>
+        </details>
+        <details>
+          <summary>What should a SWPPP address at an aggregate facility?</summary>
+          <p>A facility-specific SWPPP generally identifies drainage patterns, potential pollutant sources, appropriate controls and inspection procedures required by the permit. At aggregate sites, this may involve stockpiles, haul roads, equipment areas and sediment management. The plan should reflect actual site operations.</p>
+        </details>
+        <details>
+          <summary>Can concrete washout water be discharged with stormwater?</summary>
+          <p>Do not assume a stormwater permit authorizes concrete washout or process wastewater. These streams can contain high-pH water and suspended solids and may need separate controls or authorization. Review the specific permit and applicable state requirements before any discharge.</p>
+        </details>
+        <details>
+          <summary>Does a concrete plant need an SPCC plan?</summary>
+          <p>A non-transportation-related facility that stores or uses oil may be subject to SPCC if its qualifying aboveground capacity exceeds 1,320 gallons and a harmful oil discharge to navigable waters or adjoining shorelines is reasonably foreseeable. Other applicability criteria, buried storage thresholds and exemptions may apply.</p>
+        </details>
+        <details>
+          <summary>How often do aboveground fuel tanks need inspections?</summary>
+          <p>Inspection frequency depends on the tank configuration, capacity, condition, applicable standards and regulatory requirements. MTCS helps evaluate appropriate inspection services, including STI SP001 assessments where applicable.</p>
+        </details>
+        <details>
+          <summary>Does MTCS work with multiple plants and aggregate sites nationwide?</summary>
+          <p>Yes. Our primary service area is Kansas, Nebraska and Missouri, and consulting is available throughout the United States. We can coordinate plans, inspections and reporting across multiple locations while accounting for site-specific requirements.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION -->
   <section class="cta-band aggregate-cta">
     <div class="container cta-inner">
-      <div><h2>Request a Quote for Your Concrete or Aggregate Facility</h2><p>Tell us about your plant, yard or quarry and whether you need stormwater planning, an SPCC plan or tank inspections.</p></div>
-      <div class="cta-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a></div>
+      <div>
+        <h2>Simplify Environmental Compliance for Your Concrete or Aggregate Facility</h2>
+        <p>Whether you need stormwater planning, an SPCC plan, fuel tank inspections or ongoing compliance support, Midwest Training and Consulting Services is ready to discuss your facility's needs.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="../contact/#request-quote">Request a Quote</a>
+        <a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a>
+      </div>
     </div>
   </section>
 </main>
