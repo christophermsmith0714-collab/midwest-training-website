@@ -41,6 +41,216 @@
 /* Expanded aviation industry page */
 
 .mtcs-airport .airport-hero {
+  background-color: #112b4c;
+  background-image:
+    linear-gradient(90deg,
+      rgba(17,43,76,.96),
+      rgba(17,43,76,.72),
+      rgba(17,43,76,.45)),
+    url('../assets/airport-hero.jpg');
+  background-size: cover;
+  background-position: center;
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+}
+
+.mtcs-airport .airport-block {
+  padding: clamp(45px,6vw,80px) 0;
+}
+
+.mtcs-airport .airport-white {
+  background: #ffffff;
+}
+
+.mtcs-airport .airport-light {
+  background: #f2f5f8;
+}
+
+.mtcs-airport .airport-dark {
+  background: linear-gradient(120deg,#112b4c,#203f62);
+  color: #ffffff;
+}
+
+.mtcs-airport .airport-heading {
+  font-size: clamp(30px,4vw,48px);
+  line-height: 1.15;
+  margin: 12px 0 20px;
+  color: #112b4c;
+}
+
+.mtcs-airport .airport-intro {
+  max-width: 950px;
+  margin-bottom: 32px;
+}
+
+.mtcs-airport .airport-block p {
+  font-size: 16px;
+  line-height: 1.8;
+  color: #435469;
+}
+
+.mtcs-airport .airport-dark h2 {
+  color: #ffffff;
+}
+
+.mtcs-airport .airport-dark p {
+  color: #dce9f5;
+}
+
+.mtcs-airport .airport-dark .eyebrow {
+  color: #8cc7f7;
+}
+
+.mtcs-airport .airport-grid {
+  display: grid;
+  grid-template-columns: repeat(3,minmax(0,1fr));
+  gap: 24px;
+}
+
+.mtcs-airport .airport-card {
+  background: #ffffff;
+  padding: 28px;
+  border: 1px solid #dbe3eb;
+  border-top: 4px solid #2163a1;
+  border-radius: 5px;
+  box-shadow: 0 5px 20px rgba(17,43,76,.06);
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+
+.mtcs-airport .airport-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 10px 25px rgba(17,43,76,.12);
+}
+
+.mtcs-airport .airport-card h3 {
+  color: #112b4c;
+  font-size: clamp(24px,2.4vw,30px);
+  line-height: 1.15;
+  margin: 12px 0 16px;
+}
+
+.mtcs-airport .airport-number {
+  color: #2163a1;
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mtcs-airport .airport-audience {
+  display: grid;
+  grid-template-columns: repeat(4,minmax(0,1fr));
+  gap: 16px;
+  margin-top: 32px;
+}
+
+.mtcs-airport .airport-audience div {
+  padding: 22px;
+  border: 1px solid rgba(255,255,255,.22);
+  background: rgba(255,255,255,.07);
+  border-radius: 5px;
+  color: #ffffff;
+  font-weight: 600;
+}
+
+.mtcs-airport .airport-checklist {
+  display: grid;
+  grid-template-columns: repeat(2,minmax(0,1fr));
+  gap: 14px;
+  list-style: none;
+  padding: 0;
+  margin: 28px 0;
+}
+
+.mtcs-airport .airport-checklist li {
+  position: relative;
+  background: #f2f5f8;
+  border-left: 3px solid #2163a1;
+  padding: 18px 18px 18px 48px;
+  color: #112b4c;
+  line-height: 1.5;
+}
+
+.mtcs-airport .airport-checklist li::before {
+  content: "\2713";
+  position: absolute;
+  left: 18px;
+  color: #2163a1;
+  font-weight: bold;
+}
+
+.mtcs-airport .airport-faq {
+  max-width: 1000px;
+  margin-top: 28px;
+}
+
+.mtcs-airport .airport-faq details {
+  background: #ffffff;
+  border: 1px solid #dbe3eb;
+  margin-bottom: 12px;
+  border-radius: 5px;
+}
+
+.mtcs-airport .airport-faq summary {
+  position: relative;
+  padding: 22px 55px 22px 22px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 18px;
+  color: #112b4c;
+  list-style: none;
+}
+
+.mtcs-airport .airport-faq summary::-webkit-details-marker {
+  display: none;
+}
+
+.mtcs-airport .airport-faq summary::after {
+  content: "+";
+  position: absolute;
+  right: 22px;
+  top: 16px;
+  font-size: 28px;
+  color: #2163a1;
+}
+
+.mtcs-airport .airport-faq details[open] summary::after {
+  content: "\2212";
+}
+
+.mtcs-airport .airport-faq details p {
+  padding: 0 22px 22px;
+  margin: 0;
+}
+
+.mtcs-airport .airport-faq summary:focus-visible {
+  outline: 3px solid #62a8ec;
+  outline-offset: 3px;
+}
+
+@media(max-width:900px) {
+  .mtcs-airport .airport-grid,
+  .mtcs-airport .airport-audience {
+    grid-template-columns: repeat(2,minmax(0,1fr));
+  }
+}
+
+@media(max-width:600px) {
+  .mtcs-airport .airport-grid,
+  .mtcs-airport .airport-audience,
+  .mtcs-airport .airport-checklist {
+    grid-template-columns: 1fr;
+  }
+
+  .mtcs-airport .airport-hero {
+    min-height: 400px;
+    background-position: 65% center;
+  }
+
+  .mtcs-airport .airport-card {
+    padding: 22px;
+  }
+}
 </style></head>
 <body class="industry-page">
 <a class="skip-link" href="#main">Skip to content</a>
