@@ -38,53 +38,233 @@
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+/* Expanded municipal industry page */
+.mtcs-municipal .municipal-hero {
+  background: linear-gradient(120deg,#112b4c,#203f62);
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.mtcs-municipal .municipal-block { padding: clamp(45px,6vw,80px) 0; }
+.mtcs-municipal .municipal-white { background: #fff; }
+.mtcs-municipal .municipal-light { background: #f2f5f8; }
+.mtcs-municipal .municipal-dark { background: linear-gradient(120deg,#112b4c,#203f62); color:#fff; }
+.mtcs-municipal .municipal-heading { color:#112b4c; font-size:clamp(30px,4vw,48px); line-height:1.15; margin:12px 0 20px; }
+.mtcs-municipal .municipal-intro { max-width:950px; margin-bottom:32px; }
+.mtcs-municipal .municipal-block p { font-size:16px; line-height:1.8; color:#435469; }
+.mtcs-municipal .municipal-dark h2 { color:#fff; }
+.mtcs-municipal .municipal-dark p { color:#dce9f5; }
+.mtcs-municipal .municipal-dark .eyebrow { color:#8cc7f7; }
+.mtcs-municipal .municipal-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.mtcs-municipal .municipal-card { background:#fff; padding:28px; border:1px solid #dbe3eb; border-top:4px solid #2163a1; border-radius:5px; box-shadow:0 5px 20px rgba(17,43,76,.06); display:flex; flex-direction:column; transition:transform .2s ease,box-shadow .2s ease; }
+.mtcs-municipal .municipal-card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(17,43,76,.12); }
+.mtcs-municipal .municipal-card h3 { color:#112b4c; font-size:clamp(24px,2.4vw,30px); line-height:1.15; margin:12px 0 16px; }
+.mtcs-municipal .municipal-card a { margin-top:auto; }
+.mtcs-municipal .municipal-number { color:#2163a1; font-size:14px; font-weight:700; letter-spacing:2px; }
+.mtcs-municipal .municipal-audience { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.mtcs-municipal .municipal-audience div { padding:22px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); border-radius:5px; color:#fff; font-weight:600; overflow-wrap:anywhere; }
+.mtcs-municipal .municipal-checklist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; list-style:none; padding:0; margin:28px 0; }
+.mtcs-municipal .municipal-checklist li { position:relative; background:#f2f5f8; border-left:3px solid #2163a1; padding:18px 18px 18px 48px; color:#112b4c; line-height:1.5; }
+.mtcs-municipal .municipal-checklist li::before { content:"\2713"; position:absolute; left:18px; color:#2163a1; font-weight:bold; }
+.mtcs-municipal .municipal-faq { max-width:1000px; margin-top:28px; }
+.mtcs-municipal .municipal-faq details { background:#fff; border:1px solid #dbe3eb; margin-bottom:12px; border-radius:5px; }
+.mtcs-municipal .municipal-faq summary { position:relative; padding:22px 55px 22px 22px; cursor:pointer; font-weight:700; font-size:18px; color:#112b4c; list-style:none; }
+.mtcs-municipal .municipal-faq summary::-webkit-details-marker { display:none; }
+.mtcs-municipal .municipal-faq summary::after { content:"+"; position:absolute; right:22px; top:16px; font-size:28px; color:#2163a1; }
+.mtcs-municipal .municipal-faq details[open] summary::after { content:"\2212"; }
+.mtcs-municipal .municipal-faq details p { padding:0 22px 22px; margin:0; }
+.mtcs-municipal .municipal-faq summary:focus-visible { outline:3px solid #62a8ec; outline-offset:3px; }
+@media(max-width:900px) {
+  .mtcs-municipal .municipal-grid, .mtcs-municipal .municipal-audience { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .mtcs-municipal .municipal-grid, .mtcs-municipal .municipal-audience, .mtcs-municipal .municipal-checklist { grid-template-columns:1fr; }
+  .mtcs-municipal .municipal-hero { min-height:400px; }
+  .mtcs-municipal .municipal-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) { .mtcs-municipal .municipal-card { transition:none; } .mtcs-municipal .municipal-card:hover { transform:none; } }
 </style></head>
 <body class="industry-page">
 <a class="skip-link" href="#main">Skip to content</a>
-<div class="utility-bar"><div class="container"><span>Olathe, Kansas · Nationwide support</span><a href="tel:+19137128077"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 32 32" width="15"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"></path></svg> Call us 913-712-8077</a></div></div>
+<div class="utility-bar"><div class="container"><span>Olathe, Kansas · Nationwide support</span><a href="tel:+19137128077"><svg aria-hidden="true" class="icon" fill="none" height="15" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32" width="15"><path d="m8 4 5 6-3 4c2 4 4 6 8 8l4-3 6 5c-2 9-9 6-17-2S0 6 8 4Z"></path></svg> Call us 913-712-8077</a></div></div>
 <header class="site-header"><div class="container header-inner">
 <nav aria-label="Services navigation" class="desktop-nav nav-left"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a></nav>
 <a aria-label="Midwest Training &amp; Consulting Services home" class="brand" href="../"><span class="brand-logo"><img alt="Midwest Training &amp; Consulting Services — Compliance Made Easy" height="774" src="../assets/mtcs-logo-dark.png" width="2031"/></span></a>
 <nav aria-label="Company navigation" class="desktop-nav nav-right"><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a></nav>
-<details class="mobile-menu"><summary>Menu <svg aria-hidden="true" class="icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 32 32" width="22"><path d="M5 8h22M5 16h22M5 24h22"></path></svg></summary><nav aria-label="Mobile navigation"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
+<details class="mobile-menu"><summary>Menu <svg aria-hidden="true" class="icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32" width="22"><path d="M5 8h22M5 16h22M5 24h22"></path></svg></summary><nav aria-label="Mobile navigation"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
 </div></header>
 <main id="main" class="mtcs-municipal">
+  <!-- HERO SECTION -->
   <section class="municipal-hero">
     <div class="container">
       <p class="eyebrow">Municipalities &amp; Utilities</p>
       <h1>Environmental Compliance for <span>Municipalities &amp; Utilities</span></h1>
-      <p class="lede">Public works departments, municipal utilities and county facilities must balance essential public services with environmental responsibilities. MTCS provides practical compliance consulting for road and bridge shops, fleet maintenance yards, water and wastewater facilities, and electric utility operations.</p>
-      <div class="hero-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="../services/">Explore our services</a></div>
+      <p class="lede">Practical environmental compliance consulting for public works departments, city and county facilities, water and wastewater treatment plants, and electric utilities throughout Kansas, Nebraska and Missouri. Consulting services are available nationwide.</p>
+      <div class="hero-actions">
+        <a class="button" href="../contact/#request-quote">Request a Quote</a>
+        <a class="button button-outline" href="#municipal-services">Explore Our Services</a>
+      </div>
     </div>
   </section>
-  <section class="section municipal-services" aria-label="Municipal and utility environmental compliance services">
-    <div class="container municipal-grid">
-      <article class="municipal-card">
-        <h2>SPCC Plans for Public Works &amp; Municipal Facilities</h2>
-        <p>Fleet fueling, maintenance oils and bulk storage can trigger spill prevention requirements. We prepare and update <a href="../spcc-plans/">SPCC plans</a> for applicable sites, addressing storage inventories, containment, transfer procedures, inspection records and employee training. We help departments organize the information needed to maintain their plans.</p>
-      </article>
-      <article class="municipal-card">
-        <h2>Stormwater Plans &amp; Permits for Municipal Operations</h2>
-        <p>Outdoor material storage, vehicle maintenance and equipment yards can contribute pollutants to stormwater runoff. Our team helps evaluate applicable <a href="../stormwater-plans-permits/">industrial stormwater requirements, develop SWPPPs</a> and document facility-specific pollution prevention practices.</p>
-      </article>
-      <article class="municipal-card">
-        <h2>Tank Inspections &amp; Environmental Reporting for Utilities</h2>
-        <p>Water, wastewater and electric utility sites may store fuels, oils or reportable chemicals. We assist with <a href="../tank-inspections/">aboveground steel tank inspection programs</a> and <a href="../environmental-reporting/">Tier II reporting</a>, as applicable, and help coordinate documentation across departments and locations.</p>
-      </article>
-    </div>
-  </section>
-  <section class="municipal-region">
+
+  <!-- INTRODUCTION -->
+  <section class="municipal-block municipal-white">
     <div class="container">
-      <p class="eyebrow">Regional Expertise. Nationwide Availability.</p>
-      <h2>Supporting Local Government &amp; Utilities Nationwide</h2>
-      <p>Our primary service area includes Kansas, Nebraska and Missouri, where municipal and utility operators can access coordinated plan, inspection and reporting services. We also serve public-sector and utility facilities elsewhere in the United States.</p>
-      <p>Related service: <a href="../ongoing-compliance/">Ongoing compliance support</a>.</p>
+      <p class="eyebrow">Environmental Compliance Made Easy</p>
+      <h2 class="municipal-heading">Helping Public Works Departments and Utilities Manage Environmental Compliance</h2>
+      <div class="municipal-intro">
+        <p>Municipal departments and utility providers must deliver essential services while managing fuel and oil storage, fleet maintenance, chemical inventories and stormwater runoff. Environmental obligations can vary considerably between a road maintenance shop, a wastewater treatment facility and an electric utility site.</p>
+        <p>Midwest Training and Consulting Services helps public-sector and utility operators identify applicable requirements, develop facility-specific plans and organize inspection and reporting documentation. We take into account the way your departments operate, the materials stored on site and the responsibilities of your staff.</p>
+        <p>Whether you manage one municipal facility or coordinate environmental compliance across several departments, our approach helps keep compliance activities organized and practical for the people responsible for them.</p>
+      </div>
     </div>
   </section>
+
+  <!-- SIX ENVIRONMENTAL SERVICE CARDS -->
+  <section class="municipal-block municipal-light" id="municipal-services">
+    <div class="container">
+      <p class="eyebrow">Our Environmental Services</p>
+      <h2 class="municipal-heading">Environmental Compliance Services for Municipalities &amp; Utilities</h2>
+      <p class="municipal-intro">From spill prevention plans to tank inspections and ongoing recordkeeping, MTCS offers coordinated consulting services tailored to the environmental responsibilities of your facilities.</p>
+      <div class="municipal-grid">
+        <article class="municipal-card">
+          <span class="municipal-number">01 / SPILL PREVENTION</span>
+          <h3>SPCC Plans for Public Works</h3>
+          <p>Municipal fuel stations, maintenance shops, emergency generators and bulk oil storage may be subject to spill prevention requirements. We develop and review Spill Prevention, Control and Countermeasure (SPCC) plans for applicable sites, addressing storage inventories, containment, oil transfers and inspection procedures.</p>
+          <a href="../spcc-plans/">Explore SPCC Plan Services &rarr;</a>
+        </article>
+        <article class="municipal-card">
+          <span class="municipal-number">02 / STORMWATER</span>
+          <h3>Municipal Stormwater Compliance</h3>
+          <p>Outdoor equipment yards, materials storage and vehicle servicing can affect runoff. We assist with applicable industrial stormwater permits and Stormwater Pollution Prevention Plans (SWPPPs), including drainage, pollution prevention practices and facility documentation.</p>
+          <a href="../stormwater-plans-permits/">Explore Stormwater Services &rarr;</a>
+        </article>
+        <article class="municipal-card">
+          <span class="municipal-number">03 / TANK INSPECTIONS</span>
+          <h3>Aboveground Tank Inspections</h3>
+          <p>Public works yards and utility facilities often depend on aboveground tanks for fuel and other oils. We provide tank inspection services, including STI SP001 assessments and ultrasonic thickness measurements where appropriate, to support inspection programs suited to each tank.</p>
+          <a href="../tank-inspections/">Explore Tank Inspection Services &rarr;</a>
+        </article>
+        <article class="municipal-card">
+          <span class="municipal-number">04 / REPORTING</span>
+          <h3>Environmental Reporting</h3>
+          <p>Water treatment, wastewater and electric utility operations may store chemicals that trigger inventory or reporting obligations. We help review applicable Tier II requirements, organize chemical inventories and prepare supporting documentation.</p>
+          <a href="../environmental-reporting/">Explore Environmental Reporting &rarr;</a>
+        </article>
+        <article class="municipal-card">
+          <span class="municipal-number">05 / MUNICIPAL OPERATIONS</span>
+          <h3>Municipal Fleet &amp; Maintenance Facilities</h3>
+          <p>Road and bridge shops, fleet fueling stations and equipment maintenance yards face overlapping environmental responsibilities. We help teams review oil storage, spill prevention practices, outdoor operations and the documentation needed to manage applicable requirements.</p>
+          <a href="../services/">Explore Environmental Services &rarr;</a>
+        </article>
+        <article class="municipal-card">
+          <span class="municipal-number">06 / ONGOING SUPPORT</span>
+          <h3>Ongoing Compliance Support</h3>
+          <p>Staff changes, facility upgrades and evolving operations can affect compliance programs. We help departments maintain inspection schedules, review existing plans, organize records and identify updates needed when operations change.</p>
+          <a href="../ongoing-compliance/">Explore Ongoing Compliance Support &rarr;</a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO WE WORK WITH -->
+  <section class="municipal-block municipal-dark">
+    <div class="container">
+      <p class="eyebrow">Who We Work With</p>
+      <h2 class="municipal-heading">Environmental Consulting for Local Government &amp; Utility Operations</h2>
+      <p class="municipal-intro">We tailor our environmental consulting services to public-sector and utility facilities, from small municipal operations to organizations managing several locations.</p>
+      <div class="municipal-audience">
+        <div>&#10003; City Public Works Departments</div>
+        <div>&#10003; County Road &amp; Bridge Departments</div>
+        <div>&#10003; Municipal Fleet Maintenance Facilities</div>
+        <div>&#10003; Water Treatment Plants</div>
+        <div>&#10003; Wastewater Treatment Facilities</div>
+        <div>&#10003; Electric Utilities</div>
+        <div>&#10003; Municipal Fuel Storage Facilities</div>
+        <div>&#10003; Public Utility Districts</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ENVIRONMENTAL COMPLIANCE CHECKLIST -->
+  <section class="municipal-block municipal-white">
+    <div class="container">
+      <p class="eyebrow">Be Prepared</p>
+      <h2 class="municipal-heading">Is Your Municipal or Utility Facility Prepared for an Environmental Inspection?</h2>
+      <p class="municipal-intro">An organized compliance program helps staff identify potential gaps before an inspection or facility change. Depending on your operations and applicable requirements, consider reviewing these areas:</p>
+      <ul class="municipal-checklist">
+        <li>Current SPCC plan and oil storage inventory, where required</li>
+        <li>Aboveground storage tank inspection records</li>
+        <li>Secondary containment and spill response procedures</li>
+        <li>Applicable stormwater permits and pollution prevention plans</li>
+        <li>Outdoor material storage and equipment yard practices</li>
+        <li>Chemical inventories and applicable Tier II reports</li>
+        <li>Employee training and assigned compliance responsibilities</li>
+        <li>Inspection schedules, corrective actions and maintenance records</li>
+      </ul>
+      <p>Not sure which environmental requirements apply to your department? MTCS can help review existing plans, facility operations and records to identify practical next steps.</p>
+      <a class="button" href="../contact/#request-quote">Discuss Your Compliance Needs</a>
+    </div>
+  </section>
+
+  <!-- REGIONAL AND NATIONWIDE SERVICE AREA -->
+  <section class="municipal-region municipal-block municipal-light">
+    <div class="container">
+      <p class="eyebrow">Regional Expertise. Nationwide Reach.</p>
+      <h2 class="municipal-heading">Municipal &amp; Utility Environmental Consulting in Kansas, Nebraska &amp; Missouri</h2>
+      <p>Based in Olathe, Kansas, Midwest Training and Consulting Services supports cities, counties, public works departments and utility operators across Kansas, Nebraska and Missouri. Our services help facilities address applicable federal and state requirements while accounting for their individual operations.</p>
+      <p>From road maintenance and municipal fleet yards to water treatment and electric utility facilities, we help staff coordinate environmental plans, inspections and reporting. Departments with several sites can work with one consulting team to organize their compliance needs while recognizing the requirements of each facility.</p>
+      <p>Our environmental consulting services are also available throughout the United States. Contact us to discuss your facilities, upcoming projects and compliance priorities.</p>
+      <p>Related industry: <a href="../fuel-operations/">Environmental Compliance for Fuel Operations</a>.</p>
+    </div>
+  </section>
+
+  <!-- MUNICIPAL FAQ SECTION -->
+  <section class="municipal-block municipal-white">
+    <div class="container">
+      <p class="eyebrow">Frequently Asked Questions</p>
+      <h2 class="municipal-heading">Municipal &amp; Utility Environmental Compliance FAQs</h2>
+      <div class="municipal-faq">
+        <details>
+          <summary>Does a municipal public works facility need an SPCC plan?</summary>
+          <p>A non-transportation-related facility that stores or uses oil may need an SPCC plan if its qualifying aboveground oil storage capacity exceeds 1,320 gallons and oil could reasonably reach navigable waters or adjoining shorelines in a spill. Other criteria, buried storage thresholds and exemptions can affect applicability. MTCS can help review your site.</p>
+        </details>
+        <details>
+          <summary>Do municipal maintenance yards need stormwater permits?</summary>
+          <p>Permit requirements depend on the activities performed, the nature of the discharge and the applicable state or federal permitting authority. Industrial stormwater requirements and municipal separate storm sewer system (MS4) requirements are distinct. We assist with facility-level stormwater plans and permits as applicable.</p>
+        </details>
+        <details>
+          <summary>How often should municipal and utility fuel tanks be inspected?</summary>
+          <p>Inspection schedules vary according to tank construction, capacity, configuration, condition and applicable standards. MTCS can help review existing inspection programs and determine appropriate inspection services for aboveground storage tanks.</p>
+        </details>
+        <details>
+          <summary>Do water and wastewater treatment plants need Tier II reporting?</summary>
+          <p>Reporting may be required when covered chemicals are present in quantities that meet applicable thresholds. Exemptions, facility coverage and state-specific rules can affect reporting obligations. We help review inventories and identify applicable reporting requirements.</p>
+        </details>
+        <details>
+          <summary>Can MTCS help coordinate compliance for multiple municipal departments?</summary>
+          <p>Yes. We can work with departments managing several locations to organize facility-specific plans, tank inspections, reporting documentation and ongoing compliance needs. The scope is tailored to each site and its applicable requirements.</p>
+        </details>
+        <details>
+          <summary>Does Midwest Training work with municipalities and utilities nationwide?</summary>
+          <p>Yes. Kansas, Nebraska and Missouri are our primary service areas, and consulting services are available throughout the United States. We work with public-sector and utility facilities to develop a scope suited to their operations.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CALL TO ACTION -->
   <section class="cta-band municipal-cta">
     <div class="container cta-inner">
-      <div><h2>Discuss Your Public Works or Utility Compliance Needs</h2><p>Contact MTCS to review your department’s facilities, upcoming inspections and environmental reporting priorities.</p></div>
-      <div class="cta-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a></div>
+      <div>
+        <h2>Simplify Environmental Compliance for Your Municipal or Utility Facility</h2>
+        <p>Whether you need an SPCC plan, stormwater permit, tank inspection or ongoing compliance support, Midwest Training and Consulting Services is ready to discuss your facility's environmental needs.</p>
+      </div>
+      <div class="cta-actions">
+        <a class="button" href="../contact/#request-quote">Request a Quote</a>
+        <a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a>
+      </div>
     </div>
   </section>
 </main>
