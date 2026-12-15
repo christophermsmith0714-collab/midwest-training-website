@@ -9,7 +9,7 @@ import { LIVE_SUBMISSIONS_ENABLED, submitInquiry } from './inquiry.mjs';
     ['Municipalities & Utilities', '/municipalities-utilities'],
     ['Ready Mix & Aggregate', '/ready-mix-aggregate'],
     ['Fuel Operations', '/fuel-operations'],
-    ['Transportation & Fleet Facilities', '/transportation-fleet-facilities']
+   ['Transportation (Truck & Rail)', '/transportation-fleet-facilities']
   ];
 
   const style = document.createElement('style');
@@ -182,3 +182,58 @@ for (const form of document.querySelectorAll('.quote-form')) {
     pending = false;
   });
 }
+
+
+// MTCS Wix URL Navigation Fix
+(() => {
+  const base = 'https://www.midwest-training.com';
+  const githubBase = '/midwest-training-website';
+
+  const publishedPages = new Set([
+    '/',
+    '/airports-aerial-sprayers',
+    '/municipalities-utilities',
+    '/ready-mix-aggregate',
+    '/fuel-operations',
+    '/transportation-fleet-facilities',
+    '/faq'
+  ]);
+
+  for (const link of document.querySelectorAll('a[href]')) {
+    const raw = link.getAttribute('href');
+
+    if (!raw || raw.startsWith('#') || link.hasAttribute('download')) {
+      continue;
+    }
+
+    const url = new URL(raw, window.location.href);
+
+    const isGithub =
+      url.origin ===
+      'https://christophermsmith0714-collab.github.io';
+
+    const isWix =
+      url.origin === base ||
+      url.origin === 'https://midwest-training.com';
+
+    if (!isGithub && !isWix) continue;
+
+    if (isGithub &&
+        url.pathname !== githubBase &&
+        !url.pathname.startsWith(githubBase + '/')) {
+      continue;
+    }
+
+    let path = isGithub
+      ? url.pathname.slice(githubBase.length)
+      : url.pathname;
+
+    path = path.replace(/\/index\.html$/, '/');
+    path = path.replace(/\/+$/, '') || '/';
+
+    if (publishedPages.has(path)) {
+      link.href = base + path + url.search + url.hash;
+      link.target = '_top';
+    }
+  }
+})();
