@@ -1,5 +1,4 @@
-<!DOCTYPE html>
-
+<!doctype html>
 <html lang="en">
 <head><meta charset="utf-8"/><meta content="width=device-width, initial-scale=1" name="viewport"/><meta content="#112b4c" name="theme-color"/><title>Fuel Storage SPCC Plans &amp; Tank Inspections | MTCS</title><meta content="Environmental compliance for fuel distributors and storage facilities in KS, NE and MO. SPCC plans, tank inspections and reporting nationwide." name="description"/><link href="../assets/favicon.svg" rel="icon" type="image/svg+xml"/><link as="font" crossorigin="" href="../assets/fonts/barlow-condensed-bold.ttf" rel="preload" type="font/ttf"/><link href="../assets/site.css" rel="stylesheet"/><link href="../assets/theme.css" rel="stylesheet"/><script src="../assets/site.mjs?v=1befd25fa9a1" type="module"></script><link href="https://christophermsmith0714-collab.github.io/midwest-training-website/fuel-operations/" rel="canonical"/><meta content="website" property="og:type"/><meta content="Midwest Training &amp; Consulting Services" property="og:site_name"/><meta content="Fuel Storage SPCC Plans &amp; Tank Inspections | MTCS" property="og:title"/><meta content="Environmental compliance for fuel distributors and storage facilities in KS, NE and MO. SPCC plans, tank inspections and reporting nationwide." property="og:description"/><meta content="https://christophermsmith0714-collab.github.io/midwest-training-website/fuel-operations/" property="og:url"/><meta content="summary" name="twitter:card"/><style>
 /* Fuel operations industry page: scoped to preserve shared site styling. */
@@ -39,6 +38,52 @@
   background: #ffffff !important;
   border-color: #ffffff !important;
 }
+/* Expanded fuel operations industry page */
+.mtcs-fuel .fuel-hero {
+  background: linear-gradient(120deg,#112b4c,#203f62);
+  min-height: 460px;
+  display: flex;
+  align-items: center;
+  box-sizing: border-box;
+}
+.mtcs-fuel .fuel-block { padding: clamp(45px,6vw,80px) 0; }
+.mtcs-fuel .fuel-white { background: #fff; }
+.mtcs-fuel .fuel-light { background: #f2f5f8; }
+.mtcs-fuel .fuel-dark { background: linear-gradient(120deg,#112b4c,#203f62); color:#fff; }
+.mtcs-fuel .fuel-heading { color:#112b4c; font-size:clamp(30px,4vw,48px); line-height:1.15; margin:12px 0 20px; }
+.mtcs-fuel .fuel-intro { max-width:950px; margin-bottom:32px; }
+.mtcs-fuel .fuel-block p { font-size:16px; line-height:1.8; color:#435469; }
+.mtcs-fuel .fuel-dark h2 { color:#fff; }
+.mtcs-fuel .fuel-dark p { color:#dce9f5; }
+.mtcs-fuel .fuel-dark .eyebrow { color:#8cc7f7; }
+.mtcs-fuel .fuel-grid { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:24px; }
+.mtcs-fuel .fuel-card { background:#fff; padding:28px; border:1px solid #dbe3eb; border-top:4px solid #2163a1; border-radius:5px; box-shadow:0 5px 20px rgba(17,43,76,.06); display:flex; flex-direction:column; transition:transform .2s ease,box-shadow .2s ease; }
+.mtcs-fuel .fuel-card:hover { transform:translateY(-4px); box-shadow:0 10px 25px rgba(17,43,76,.12); }
+.mtcs-fuel .fuel-card h3 { color:#112b4c; font-size:clamp(24px,2.4vw,30px); line-height:1.15; margin:12px 0 16px; }
+.mtcs-fuel .fuel-card a { margin-top:auto; }
+.mtcs-fuel .fuel-number { color:#2163a1; font-size:14px; font-weight:700; letter-spacing:2px; }
+.mtcs-fuel .fuel-audience { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:16px; margin-top:32px; }
+.mtcs-fuel .fuel-audience div { padding:22px; border:1px solid rgba(255,255,255,.22); background:rgba(255,255,255,.07); border-radius:5px; color:#fff; font-weight:600; overflow-wrap:anywhere; }
+.mtcs-fuel .fuel-checklist { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; list-style:none; padding:0; margin:28px 0; }
+.mtcs-fuel .fuel-checklist li { position:relative; background:#f2f5f8; border-left:3px solid #2163a1; padding:18px 18px 18px 48px; color:#112b4c; line-height:1.5; }
+.mtcs-fuel .fuel-checklist li::before { content:"\2713"; position:absolute; left:18px; color:#2163a1; font-weight:bold; }
+.mtcs-fuel .fuel-faq { max-width:1000px; margin-top:28px; }
+.mtcs-fuel .fuel-faq details { background:#fff; border:1px solid #dbe3eb; margin-bottom:12px; border-radius:5px; }
+.mtcs-fuel .fuel-faq summary { position:relative; padding:22px 55px 22px 22px; cursor:pointer; font-weight:700; font-size:18px; color:#112b4c; list-style:none; }
+.mtcs-fuel .fuel-faq summary::-webkit-details-marker { display:none; }
+.mtcs-fuel .fuel-faq summary::after { content:"+"; position:absolute; right:22px; top:16px; font-size:28px; color:#2163a1; }
+.mtcs-fuel .fuel-faq details[open] summary::after { content:"\2212"; }
+.mtcs-fuel .fuel-faq details p { padding:0 22px 22px; margin:0; }
+.mtcs-fuel .fuel-faq summary:focus-visible { outline:3px solid #62a8ec; outline-offset:3px; }
+@media(max-width:900px) {
+  .mtcs-fuel .fuel-grid, .mtcs-fuel .fuel-audience { grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media(max-width:600px) {
+  .mtcs-fuel .fuel-grid, .mtcs-fuel .fuel-audience, .mtcs-fuel .fuel-checklist { grid-template-columns:1fr; }
+  .mtcs-fuel .fuel-hero { min-height:400px; }
+  .mtcs-fuel .fuel-card { padding:22px; }
+}
+@media(prefers-reduced-motion:reduce) { .mtcs-fuel .fuel-card { transition:none; } .mtcs-fuel .fuel-card:hover { transform:none; } }
 </style></head>
 <body class="industry-page">
 <a class="skip-link" href="#main">Skip to content</a>
@@ -50,43 +95,142 @@
 <details class="mobile-menu"><summary>Menu <svg aria-hidden="true" class="icon" fill="none" height="22" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewbox="0 0 32 32" width="22"><path d="M5 8h22M5 16h22M5 24h22"></path></svg></summary><nav aria-label="Mobile navigation"><a href="../services/">Services</a><a href="../inspection-app/">Inspection App</a><a href="../industries/">Industries</a><a href="../about/">About us</a><a href="../contact/">Contact</a><a href="tel:+19137128077">Call 913-712-8077</a></nav></details>
 </div></header>
 <main class="mtcs-fuel" id="main">
-<section class="fuel-hero">
-<div class="container">
-<p class="eyebrow">Fuel Operations</p>
-<h1>Environmental Compliance for <span>Fuel Storage &amp; Distribution</span></h1>
-<p class="lede">Fuel distributors, bulk storage terminals and fueling operations need reliable spill prevention procedures, appropriate tank inspections and organized environmental records. MTCS helps develop and maintain compliance programs that address how petroleum products are stored, transferred and managed at each facility.</p>
-<div class="hero-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="../services/">Explore our services</a></div>
-</div>
-</section>
-<section aria-label="Fuel storage environmental compliance services" class="section fuel-services">
-<div class="container fuel-grid">
-<article class="fuel-card">
-<h2>SPCC Plans for Bulk Fuel Storage Facilities</h2>
-<p>We prepare new <a href="../spcc-plans/">SPCC plans</a>, review existing plans and assist with updates after changes to tanks, piping, containment or transfer operations. Our work considers oil inventories, facility layouts, spill response procedures and routine inspections. We help staff understand their plan responsibilities and keep supporting records organized.</p>
-</article>
-<article class="fuel-card">
-<h2>Aboveground Fuel Tank Inspections &amp; Integrity Testing</h2>
-<p>MTCS provides <a href="../tank-inspections/">inspections for applicable aboveground steel storage tanks</a>, including STI SP001 formal external inspections. Ultrasonic thickness measurements can help assess remaining steel thickness where appropriate. Inspection scope depends on tank construction, condition, service history and the applicable inspection standard.</p>
-</article>
-<article class="fuel-card">
-<h2>Stormwater Planning &amp; Tier II Reporting</h2>
-<p>Outdoor fuel transfers, vehicle movement and equipment storage may affect stormwater runoff. We assist with applicable <a href="../stormwater-plans-permits/">SWPPPs and permit documentation</a>. For facilities with reportable chemical inventories, our <a href="../environmental-reporting/">environmental reporting services</a> help organize inventory information and prepare Tier II reports as applicable.</p>
-</article>
-</div>
-</section>
-<section class="fuel-region">
-<div class="container">
-<p class="eyebrow">Regional Expertise. Nationwide Availability.</p>
-<h2>Fuel Compliance Services in Kansas, Nebraska, Missouri &amp; Beyond</h2>
-<p>Our primary service area includes fuel distributors and storage operations throughout Kansas, Nebraska and Missouri. MTCS also supports organizations nationwide, including operators with multiple storage sites that need coordinated plans, inspections and recurring compliance support.</p>
-</div>
-</section>
-<section class="cta-band fuel-cta">
-<div class="container cta-inner">
-<div><h2>Get a Quote for Your Fuel Storage Operation</h2><p>Contact us to discuss your facility locations, fuel storage capacity and upcoming plan reviews or inspection needs.</p></div>
-<div class="cta-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a></div>
-</div>
-</section>
+  <!-- HERO SECTION -->
+  <section class="fuel-hero"><div class="container">
+    <p class="eyebrow">Fuel Operations</p>
+    <h1>Environmental Compliance for <span>Fuel Storage &amp; Distribution</span></h1>
+    <p class="lede">Practical environmental compliance consulting for fuel distributors, bulk storage terminals and commercial fueling facilities throughout Kansas, Nebraska and Missouri. Consulting services available nationwide.</p>
+    <div class="hero-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="#fuel-services">Explore Our Services</a></div>
+  </div></section>
+  <!-- INTRODUCTION -->
+  <section class="fuel-block fuel-white"><div class="container">
+    <p class="eyebrow">Environmental Compliance Made Easy</p>
+    <h2 class="fuel-heading">Helping Fuel Distributors &amp; Storage Facilities Manage Environmental Compliance</h2>
+    <div class="fuel-intro">
+      <p>Fuel storage and distribution operations face distinct environmental responsibilities associated with petroleum storage, loading and unloading, equipment maintenance and outdoor operations. Changes in tank capacity, product inventories or facility layouts can affect which environmental requirements apply.</p>
+      <p>Midwest Training and Consulting Services helps operators develop site-specific environmental plans, organize inspection programs and maintain reporting documentation. We consider how petroleum products are stored and transferred at your facility, rather than relying on a generic approach.</p>
+      <p>Whether you operate one bulk fuel site or manage a network of distribution facilities, our goal is to make your environmental responsibilities easier to understand and manage.</p>
+    </div>
+  </div></section>
+  <!-- SIX ENVIRONMENTAL SERVICE CARDS -->
+  <section class="fuel-block fuel-light" id="fuel-services"><div class="container">
+    <p class="eyebrow">Our Environmental Services</p>
+    <h2 class="fuel-heading">Environmental Compliance Services for Fuel Operations</h2>
+    <p class="fuel-intro">From spill prevention planning and aboveground storage tank inspections to reporting and ongoing support, we help fuel operators address the environmental requirements relevant to their facilities.</p>
+    <div class="fuel-grid">
+      <article class="fuel-card">
+        <span class="fuel-number">01 / SPILL PREVENTION</span>
+        <h3>SPCC Plans for Bulk Fuel Storage Facilities</h3>
+        <p>We develop and review Spill Prevention, Control and Countermeasure (SPCC) plans for applicable fuel storage and distribution sites. Our approach considers oil storage capacity, facility layout, tank inventories, transfer areas, containment and spill response. We also help review plans when tank configurations or operations change.</p>
+        <a href="../spcc-plans/">Explore SPCC Plan Services &rarr;</a>
+      </article>
+      <article class="fuel-card">
+        <span class="fuel-number">02 / TANK INSPECTIONS</span>
+        <h3>Aboveground Fuel Tank Inspections</h3>
+        <p>Fuel storage tanks need inspection programs suited to their construction and service conditions. MTCS provides inspections of applicable aboveground steel tanks, including STI SP001 formal external inspections and ultrasonic thickness measurements where appropriate. We help operators understand inspection findings and plan follow-up activities.</p>
+        <a href="../tank-inspections/">Explore Tank Inspection Services &rarr;</a>
+      </article>
+      <article class="fuel-card">
+        <span class="fuel-number">03 / STORMWATER</span>
+        <h3>Fuel Facility Stormwater Compliance</h3>
+        <p>Outdoor loading, vehicle movement and material storage can introduce petroleum pollutants into runoff. We assist with applicable industrial stormwater permits and Stormwater Pollution Prevention Plans (SWPPPs), addressing drainage, exposed activities, pollution controls, inspections and documentation.</p>
+        <a href="../stormwater-plans-permits/">Explore Stormwater Services &rarr;</a>
+      </article>
+      <article class="fuel-card">
+        <span class="fuel-number">04 / FUEL TRANSFERS</span>
+        <h3>Fuel Transfer &amp; Secondary Containment</h3>
+        <p>Loading and unloading areas, hoses, piping and containment systems are important parts of a facility spill prevention program. We help review these areas as part of SPCC planning, considering site conditions and applicable requirements. Our approach supports practical procedures that employees can follow during everyday fuel handling.</p>
+        <a href="../spcc-plans/">Explore Spill Prevention Services &rarr;</a>
+      </article>
+      <article class="fuel-card">
+        <span class="fuel-number">05 / REPORTING</span>
+        <h3>Environmental Reporting for Fuel Operations</h3>
+        <p>Fuel distributors and storage facilities may have hazardous chemical inventory reporting obligations under EPCRA. We help organize safety data sheets, product inventories and facility information to prepare applicable Tier II reports. Reporting thresholds and exemptions vary by chemical, storage arrangement and facility type.</p>
+        <a href="../environmental-reporting/">Explore Environmental Reporting &rarr;</a>
+      </article>
+      <article class="fuel-card">
+        <span class="fuel-number">06 / ONGOING SUPPORT</span>
+        <h3>Ongoing Environmental Compliance Support</h3>
+        <p>Changes in fuel inventories, tanks, piping, facility layouts and staffing can affect existing environmental plans. We help operators maintain inspection schedules, review documentation, coordinate plan updates and organize compliance records across individual sites and multiple locations.</p>
+        <a href="../ongoing-compliance/">Explore Ongoing Compliance Support &rarr;</a>
+      </article>
+    </div></div></section>
+  <!-- WHO WE WORK WITH -->
+  <section class="fuel-block fuel-dark"><div class="container">
+    <p class="eyebrow">Who We Work With</p>
+    <h2 class="fuel-heading">Environmental Consulting for Fuel Storage &amp; Distribution Operations</h2>
+    <p class="fuel-intro">Our consulting services are tailored to the needs of facilities that store, distribute or use petroleum products, taking into account the activities and responsibilities at each location.</p>
+    <div class="fuel-audience">
+      <div>&#10003; Bulk Fuel Distributors</div>
+      <div>&#10003; Petroleum Storage Terminals</div>
+      <div>&#10003; Bulk Oil Stations</div>
+      <div>&#10003; Commercial Fueling Facilities</div>
+      <div>&#10003; Diesel Fuel Storage Operations</div>
+      <div>&#10003; Lubricant Storage &amp; Distribution Facilities</div>
+      <div>&#10003; Fleet Fueling Sites</div>
+      <div>&#10003; Multi-Location Fuel Operators</div>
+    </div></div></section>
+  <!-- ENVIRONMENTAL COMPLIANCE CHECKLIST -->
+  <section class="fuel-block fuel-white"><div class="container">
+    <p class="eyebrow">Be Prepared</p>
+    <h2 class="fuel-heading">Is Your Fuel Storage Facility Prepared for an Environmental Inspection?</h2>
+    <p class="fuel-intro">Keeping plans, inspections and records current can help identify compliance gaps before an inspection. Depending on your facility and applicable requirements, common areas to review include:</p>
+    <ul class="fuel-checklist">
+      <li>Current SPCC plan and qualifying oil storage inventory, where required</li>
+      <li>Aboveground fuel tank inspection and integrity testing records</li>
+      <li>Secondary containment systems and drainage procedures</li>
+      <li>Fuel loading, unloading and transfer procedures</li>
+      <li>Applicable industrial stormwater permits and SWPPPs</li>
+      <li>Spill response procedures and employee training records</li>
+      <li>Safety data sheets and applicable Tier II reports</li>
+      <li>Inspection schedules, corrective actions and plan updates</li>
+    </ul>
+    <p>Adding tanks, changing products or modifying transfer areas may affect existing plans and inspection programs. A review of current operations can help identify whether documentation or procedures need to be updated.</p>
+    <a class="button" href="../contact/#request-quote">Discuss Your Compliance Needs</a>
+  </div></section>
+  <!-- REGIONAL AND NATIONWIDE SERVICE AREA -->
+  <section class="fuel-block fuel-region fuel-light"><div class="container">
+    <p class="eyebrow">Regional Expertise. Nationwide Reach.</p>
+    <h2 class="fuel-heading">Fuel Storage Environmental Consulting in Kansas, Nebraska &amp; Missouri</h2>
+    <p>Based in Olathe, Kansas, Midwest Training and Consulting Services provides environmental compliance consulting for fuel distributors, bulk petroleum storage facilities and commercial fueling operations across Kansas, Nebraska and Missouri. Our team helps operators address applicable federal and state environmental requirements with solutions tailored to individual facilities.</p>
+    <p>From a single fuel storage location to a multi-state distribution network, we help coordinate SPCC plans, tank inspections, stormwater documentation and environmental reporting. Our consulting services are also available throughout the United States.</p>
+    <p>Related industry: <a href="../transportation-fleet-facilities/">Environmental Compliance for Transportation &amp; Fleet Facilities</a>.</p>
+  </div></section>
+  <!-- FAQ SECTION -->
+  <section class="fuel-block fuel-white"><div class="container">
+    <p class="eyebrow">Frequently Asked Questions</p>
+    <h2 class="fuel-heading">Fuel Storage &amp; Distribution Environmental Compliance FAQs</h2>
+    <div class="fuel-faq">
+      <details>
+        <summary>Does my fuel storage facility need an SPCC plan?</summary>
+        <p>A non-transportation-related facility that stores or uses oil may be subject to SPCC if its qualifying aboveground oil storage capacity exceeds 1,320 gallons and an oil discharge to navigable waters or adjoining shorelines is reasonably foreseeable. Other applicability criteria, buried storage thresholds and exemptions may apply. MTCS can help evaluate the specific facility.</p>
+      </details>
+      <details>
+        <summary>How often should aboveground fuel tanks be inspected?</summary>
+        <p>Inspection frequency depends on tank construction, size, configuration, condition, applicable inspection standards and regulatory requirements. MTCS provides STI SP001 inspections where applicable and can help evaluate the appropriate inspection scope for your tanks.</p>
+      </details>
+      <details>
+        <summary>Do bulk fuel terminals need stormwater permits?</summary>
+        <p>Petroleum bulk oil stations and terminals may require industrial stormwater permit coverage when regulated industrial activities are exposed to precipitation and associated runoff is discharged. Applicable permits, exclusions and requirements depend on the site and permitting authority.</p>
+      </details>
+      <details>
+        <summary>What should a fuel facility SPCC plan address?</summary>
+        <p>An applicable SPCC plan generally addresses oil inventories, facility layout, spill prevention and response, containment, inspections and relevant operating procedures. The specific requirements depend on the facility configuration and applicable provisions of the rule.</p>
+      </details>
+      <details>
+        <summary>Do fuel distributors need Tier II reporting?</summary>
+        <p>Fuel and other hazardous chemical inventories may trigger EPCRA reporting depending on applicable thresholds and exemptions. Special thresholds for qualifying underground gasoline and diesel storage at retail gas stations do not automatically apply to bulk fuel distributors. State reporting requirements may also differ.</p>
+      </details>
+      <details>
+        <summary>Can MTCS support fuel facilities in multiple states?</summary>
+        <p>Yes. Kansas, Nebraska and Missouri are our primary service areas, and consulting is available nationwide. We help coordinate plans, tank inspections and reporting while accounting for the individual operating conditions and applicable requirements of each site.</p>
+      </details>
+    </div></div></section>
+  <!-- FINAL CALL TO ACTION -->
+  <section class="cta-band fuel-cta"><div class="container cta-inner">
+    <div><h2>Simplify Environmental Compliance for Your Fuel Storage Operation</h2><p>Whether you need an SPCC plan, an aboveground fuel tank inspection, stormwater planning or ongoing compliance support, Midwest Training and Consulting Services is ready to discuss your facility's needs.</p></div>
+    <div class="cta-actions"><a class="button" href="../contact/#request-quote">Request a Quote</a><a class="button button-outline" href="tel:+19137128077">Call 913-712-8077</a></div>
+  </div></section>
 </main>
 <footer class="site-footer"><div class="container"><div class="footer-grid">
 <div><a aria-label="Midwest Training &amp; Consulting Services home" class="brand" href="../"><span class="brand-logo"><img alt="Midwest Training &amp; Consulting Services — Compliance Made Easy" height="774" src="../assets/mtcs-logo-dark.png" width="2031"/></span></a><p>Practical environmental compliance support for your facility and your team.</p><p>Olathe, Kansas · Nationwide support</p></div>
