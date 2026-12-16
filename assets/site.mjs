@@ -54,7 +54,7 @@ import { LIVE_SUBMISSIONS_ENABLED, submitInquiry } from './inquiry.mjs';
     /* Restore the desktop typography confirmed in the previous preview. */
     .site-header .desktop-nav .mtcs-industries-menu > summary {
       font-family: inherit !important;
-      font-size: 13px !important;
+      font-size: 12px !important;
       font-weight: 700 !important;
       letter-spacing: 0.3px !important;
       line-height: 1.4 !important;
