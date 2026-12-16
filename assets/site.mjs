@@ -80,6 +80,25 @@ import { LIVE_SUBMISSIONS_ENABLED, submitInquiry } from './inquiry.mjs';
     dropdown.className = 'mtcs-industries-menu';
     const toggle = document.createElement('summary');
     toggle.textContent = 'Industries';
+    if (nav.matches('.desktop-nav')) {
+  const menuStyle = window.getComputedStyle(original);
+
+  [
+    'font-family',
+    'font-size',
+    'font-weight',
+    'letter-spacing',
+    'line-height',
+    'text-transform',
+    'color'
+  ].forEach(property => {
+    toggle.style.setProperty(
+      property,
+      menuStyle.getPropertyValue(property),
+      'important'
+    );
+  });
+}
     const panel = document.createElement('div');
     panel.className = 'mtcs-industries-dropdown';
     for (const [label, path] of industries) {
